@@ -45,6 +45,10 @@ Every pull request is built by CI, which comments on it with a link to install t
 
 Like all my apps, it follows the shared architecture and conventions (single activity, Jetpack Compose, Navigation 3, MVVM with every page split into a `Page` and a `PageContent`, Koin): see [ci-workflows](https://github.com/LukeNeedham/ci-workflows/blob/main/docs/new-app.md).
 
+## Wishlist
+
+What is wanted next is in the [wishlist](https://github.com/LukeNeedham/LyricTutor/tree/main/wishlist), one Markdown file per idea.
+
 ## License
 
 All rights reserved. See [LICENSE](LICENSE).
