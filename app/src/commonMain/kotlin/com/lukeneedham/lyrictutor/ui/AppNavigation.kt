@@ -15,6 +15,7 @@ import kotlinx.serialization.modules.SerializersModule
 import kotlinx.serialization.modules.polymorphic
 import com.lukeneedham.common.ui.navBackTransition
 import com.lukeneedham.common.ui.navForwardTransition
+import com.lukeneedham.common.ui.navPredictiveBackTransition
 
 /**
  * Saving the back stack needs every route registered: iOS and the web have no reflection to find them. A new [Route] member is
@@ -54,7 +55,7 @@ fun AppNavigation(sharedText: String? = null) {
         ),
         transitionSpec = navForwardTransition(),
         popTransitionSpec = navBackTransition(),
-        predictivePopTransitionSpec = navBackTransition(),
+        predictivePopTransitionSpec = navPredictiveBackTransition(),
         entryProvider = { key -> routeEntryProvider(backStack, key) },
     )
 }
