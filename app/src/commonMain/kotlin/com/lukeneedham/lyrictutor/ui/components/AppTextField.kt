@@ -45,11 +45,11 @@ internal fun AppTextField(
     val interactionSource = remember { MutableInteractionSource() }
     val isFocused by interactionSource.collectIsFocusedAsState()
     val borderColor = when {
-        isError -> theme.failed
-        isFocused -> theme.accent
-        else -> theme.border
+        isError -> theme.colors.failed
+        isFocused -> theme.colors.accent
+        else -> theme.colors.border
     }
-    val textStyle = TextStyle(color = theme.onCard, fontFamily = theme.fontFamily, fontSize = 16.sp, lineHeight = 24.sp)
+    val textStyle = TextStyle(color = theme.colors.onCard, fontFamily = theme.typefaces.body, fontSize = 16.sp, lineHeight = 24.sp)
     val shape = RoundedCornerShape(16.dp)
     BasicTextField(
         value = value,
@@ -60,7 +60,7 @@ internal fun AppTextField(
         keyboardOptions = keyboardOptions,
         keyboardActions = keyboardActions,
         textStyle = textStyle,
-        cursorBrush = SolidColor(theme.accent),
+        cursorBrush = SolidColor(theme.colors.accent),
         interactionSource = interactionSource,
         modifier = modifier.fillMaxWidth(),
         decorationBox = { innerTextField ->
@@ -68,14 +68,14 @@ internal fun AppTextField(
                 modifier = Modifier
                     .fillMaxWidth()
                     .heightIn(min = 56.dp)
-                    .background(theme.card, shape)
+                    .background(theme.colors.card, shape)
                     .border(if (isFocused || isError) 2.dp else 1.dp, borderColor, shape)
                     .padding(start = 16.dp, end = if (trailing != null) 4.dp else 16.dp, top = 8.dp, bottom = 8.dp),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
                 Box(modifier = Modifier.weight(1f).padding(vertical = 4.dp), contentAlignment = Alignment.CenterStart) {
                     if (value.isEmpty() && placeholder != null) {
-                        AppText(text = placeholder, color = theme.textSecondary.copy(alpha = 0.7f), maxLines = 1)
+                        AppText(text = placeholder, color = theme.colors.textSecondary.copy(alpha = 0.7f), maxLines = 1)
                     }
                     innerTextField()
                 }

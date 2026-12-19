@@ -31,16 +31,16 @@ internal fun AppButton(
 ) {
     val theme = AppTheme.current
     val container = when (style) {
-        AppButtonStyle.Primary -> theme.accent
-        AppButtonStyle.Secondary -> theme.accentSecondary
-        AppButtonStyle.Tonal -> theme.accentSoft
+        AppButtonStyle.Primary -> theme.colors.accent
+        AppButtonStyle.Secondary -> theme.colors.accentSecondary
+        AppButtonStyle.Tonal -> theme.colors.accentSoft
         AppButtonStyle.Plain -> androidx.compose.ui.graphics.Color.Transparent
     }
     val content = when (style) {
-        AppButtonStyle.Primary -> theme.onAccent
-        AppButtonStyle.Secondary -> theme.onAccentSecondary
-        AppButtonStyle.Tonal -> theme.onAccentSoft
-        AppButtonStyle.Plain -> theme.accent
+        AppButtonStyle.Primary -> theme.colors.onAccent
+        AppButtonStyle.Secondary -> theme.colors.onAccentSecondary
+        AppButtonStyle.Tonal -> theme.colors.onAccentSoft
+        AppButtonStyle.Plain -> theme.colors.accent
     }
     Row(
         modifier = modifier

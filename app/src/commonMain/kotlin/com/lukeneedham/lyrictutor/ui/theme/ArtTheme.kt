@@ -10,13 +10,14 @@ import com.lukeneedham.lyrictutor.data.art.ArtColors
  * colour, so each is first pulled toward white or black until it can be seen against the page, and the text on it is chosen for it.
  */
 internal fun AppThemeValues.withArtColors(art: ArtColors): AppThemeValues {
+    val background = colors.background
     val isDark = background.luminance() < 0.5f
     val containerStrength = if (isDark) 0.35f else 0.2f
     val accent = art.primary.ensureContrast(against = background, minRatio = 3.0)
     val accentSecondary = art.secondary.ensureContrast(against = background, minRatio = 3.0)
     val accentSoft = lerp(background, art.primary, containerStrength)
     val accentSecondarySoft = lerp(background, art.secondary, containerStrength)
-    return copy(
+    return copy(colors = colors.copy(
         accent = accent,
         onAccent = accent.readableOn(),
         accentSoft = accentSoft,
@@ -27,7 +28,7 @@ internal fun AppThemeValues.withArtColors(art: ArtColors): AppThemeValues {
         onAccentSecondarySoft = art.secondary.ensureContrast(against = accentSecondarySoft, minRatio = 4.5),
         gradientStart = art.primary,
         gradientEnd = art.secondary,
-    )
+    ))
 }
 
 /** Black or white, whichever reads better on this colour. */

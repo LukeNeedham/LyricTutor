@@ -32,12 +32,12 @@ internal fun LanguageTag(
     val pill = @Composable {
         AppText(
             text = language,
-            color = if (isSelected) theme.onAccent else theme.onAccentSoft,
+            color = if (isSelected) theme.colors.onAccent else theme.colors.onAccentSoft,
             size = 13.sp,
             weight = FontWeight.Medium,
             modifier = Modifier
                 .clip(RoundedCornerShape(percent = 50))
-                .background(if (isSelected) theme.accent else theme.accentSoft)
+                .background(if (isSelected) theme.colors.accent else theme.colors.accentSoft)
                 .padding(horizontal = 14.dp, vertical = 6.dp),
         )
     }

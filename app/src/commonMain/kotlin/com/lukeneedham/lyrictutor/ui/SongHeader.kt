@@ -80,7 +80,7 @@ internal fun SongHeader(
             )
             AppText(
                 text = track.artists.joinToString(", "),
-                color = theme.textSecondary,
+                color = theme.colors.textSecondary,
                 size = 16.sp,
                 textAlign = TextAlign.Center,
             )

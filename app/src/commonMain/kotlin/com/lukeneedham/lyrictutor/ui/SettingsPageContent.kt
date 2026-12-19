@@ -84,7 +84,7 @@ internal fun SettingsPageContent(
     val theme = AppTheme.current
     // Only how the key is drawn: nothing the ViewModel needs to know
     var isKeyShown by remember { mutableStateOf(false) }
-    Column(modifier = Modifier.fillMaxSize().background(theme.background).sideInsetsPadding().imePadding()) {
+    Column(modifier = Modifier.fillMaxSize().background(theme.colors.background).sideInsetsPadding().imePadding()) {
         AppToolbar(title = stringResource(Res.string.settings_title), onBack = onBack)
         Column(
             modifier = Modifier
@@ -95,7 +95,7 @@ internal fun SettingsPageContent(
             verticalArrangement = Arrangement.spacedBy(16.dp),
         ) {
             Card(title = stringResource(Res.string.settings_ai_title)) {
-                AppText(text = stringResource(Res.string.settings_ai_intro), color = theme.textSecondary, size = 14.sp)
+                AppText(text = stringResource(Res.string.settings_ai_intro), color = theme.colors.textSecondary, size = 14.sp)
                 Field(label = stringResource(Res.string.settings_api_key_label)) {
                     AppTextField(
                         value = state.apiKey,
@@ -107,11 +107,11 @@ internal fun SettingsPageContent(
                                 icon = if (isKeyShown) AppIcon.EyeOff else AppIcon.Eye,
                                 contentDescription = stringResource(if (isKeyShown) Res.string.settings_key_hide else Res.string.settings_key_show),
                                 onClick = { isKeyShown = !isKeyShown },
-                                tint = theme.textSecondary,
+                                tint = theme.colors.textSecondary,
                             )
                         },
                     )
-                    AppText(text = stringResource(Res.string.settings_api_key_note), color = theme.textSecondary, size = 13.sp)
+                    AppText(text = stringResource(Res.string.settings_api_key_note), color = theme.colors.textSecondary, size = 13.sp)
                 }
                 Field(label = stringResource(Res.string.settings_model_label)) {
                     AppTextField(value = state.model, onValueChange = onModelChange)
@@ -125,7 +125,7 @@ internal fun SettingsPageContent(
                 )
             }
             Card(title = stringResource(Res.string.settings_about_title)) {
-                AppText(text = stringResource(Res.string.settings_attribution), color = theme.textSecondary, size = 14.sp)
+                AppText(text = stringResource(Res.string.settings_attribution), color = theme.colors.textSecondary, size = 14.sp)
             }
             // Draws nothing unless debugging is on, so it stays in the layout for release builds
             if (state.isDebugEnabled) DebugButton(onClick = onOpenDebug)
@@ -143,7 +143,7 @@ private fun Card(title: String, content: @Composable () -> Unit) {
         modifier = Modifier
             .fillMaxWidth()
             .clip(RoundedCornerShape(24.dp))
-            .background(theme.card)
+            .background(theme.colors.card)
             .padding(20.dp),
         verticalArrangement = Arrangement.spacedBy(16.dp),
     ) {
@@ -172,7 +172,7 @@ private fun ModelButton(state: ModelListUiState, onShow: () -> Unit) {
                 horizontalArrangement = Arrangement.spacedBy(12.dp),
             ) {
                 Spinner(diameter = 18.dp)
-                AppText(text = stringResource(Res.string.settings_models_loading), color = theme.textSecondary, size = 14.sp)
+                AppText(text = stringResource(Res.string.settings_models_loading), color = theme.colors.textSecondary, size = 14.sp)
             }
         } else {
             val problem = when (state) {
@@ -181,7 +181,7 @@ private fun ModelButton(state: ModelListUiState, onShow: () -> Unit) {
                 ModelListUiState.Failed -> Res.string.settings_models_failed
                 else -> null
             }
-            problem?.let { AppText(text = stringResource(it), color = theme.failed, size = 14.sp) }
+            problem?.let { AppText(text = stringResource(it), color = theme.colors.failed, size = 14.sp) }
             AppButton(
                 text = stringResource(Res.string.settings_models_show),
                 onClick = onShow,
@@ -200,8 +200,8 @@ private fun ModelSheet(models: List<String>, selected: String, onPick: (String) 
         onDismissRequest = onDismiss,
         sheetState = rememberModalBottomSheetState(),
         shape = RoundedCornerShape(topStart = 28.dp, topEnd = 28.dp),
-        containerColor = theme.card,
-        contentColor = theme.onCard,
+        containerColor = theme.colors.card,
+        contentColor = theme.colors.onCard,
     ) {
         Column(
             modifier = Modifier
@@ -211,7 +211,7 @@ private fun ModelSheet(models: List<String>, selected: String, onPick: (String) 
             verticalArrangement = Arrangement.spacedBy(4.dp),
         ) {
             if (models.isEmpty()) {
-                AppText(text = stringResource(Res.string.settings_models_none), color = theme.failed, size = 14.sp)
+                AppText(text = stringResource(Res.string.settings_models_none), color = theme.colors.failed, size = 14.sp)
             }
             for (model in models) {
                 val isSelected = model == selected
@@ -220,7 +220,7 @@ private fun ModelSheet(models: List<String>, selected: String, onPick: (String) 
                         .fillMaxWidth()
                         .heightIn(min = 48.dp)
                         .clip(RoundedCornerShape(14.dp))
-                        .background(if (isSelected) theme.accentSoft else theme.field)
+                        .background(if (isSelected) theme.colors.accentSoft else theme.colors.field)
                         .clickable(role = Role.RadioButton) { onPick(model) }
                         .padding(horizontal = 16.dp),
                     verticalAlignment = Alignment.CenterVertically,
@@ -228,12 +228,12 @@ private fun ModelSheet(models: List<String>, selected: String, onPick: (String) 
                 ) {
                     AppText(
                         text = model,
-                        color = if (isSelected) theme.onAccentSoft else theme.onCard,
+                        color = if (isSelected) theme.colors.onAccentSoft else theme.colors.onCard,
                         size = 15.sp,
                         weight = if (isSelected) FontWeight.SemiBold else null,
                         modifier = Modifier.weight(1f),
                     )
-                    if (isSelected) AppIconImage(icon = AppIcon.Check, tint = theme.onAccentSoft, iconSize = 20.dp)
+                    if (isSelected) AppIconImage(icon = AppIcon.Check, tint = theme.colors.onAccentSoft, iconSize = 20.dp)
                 }
             }
         }
