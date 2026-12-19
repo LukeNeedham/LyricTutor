@@ -59,20 +59,20 @@ internal fun MissingLyrics(
         modifier = modifier
             .fillMaxWidth()
             .clip(RoundedCornerShape(24.dp))
-            .background(theme.surface)
+            .background(theme.card)
             .padding(24.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
         Box(
-            modifier = Modifier.size(56.dp).clip(CircleShape).background(if (isError) theme.error.copy(alpha = 0.12f) else theme.primaryContainer),
+            modifier = Modifier.size(56.dp).clip(CircleShape).background(if (isError) theme.failed.copy(alpha = 0.12f) else theme.accentSoft),
             contentAlignment = Alignment.Center,
         ) {
-            AppIconImage(icon = AppIcon.Note, tint = if (isError) theme.error else theme.onPrimaryContainer)
+            AppIconImage(icon = AppIcon.Note, tint = if (isError) theme.failed else theme.onAccentSoft)
         }
         AppText(
             text = stringResource(if (isError) Res.string.lyrics_error else Res.string.lyrics_not_found),
-            color = if (isError) theme.error else theme.onSurface,
+            color = if (isError) theme.failed else theme.onCard,
             size = 17.sp,
             weight = FontWeight.SemiBold,
             textAlign = TextAlign.Center,
@@ -80,7 +80,7 @@ internal fun MissingLyrics(
         if (!isError && pasteText == null) {
             AppText(
                 text = stringResource(Res.string.lyrics_not_found_hint),
-                color = theme.onSurfaceVariant,
+                color = theme.textSecondary,
                 size = 14.sp,
                 textAlign = TextAlign.Center,
             )

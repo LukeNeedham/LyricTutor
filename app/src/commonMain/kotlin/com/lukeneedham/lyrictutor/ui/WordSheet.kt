@@ -56,8 +56,8 @@ internal fun WordSheet(
         onDismissRequest = onDismiss,
         sheetState = sheetState,
         shape = shape,
-        containerColor = theme.surface,
-        contentColor = theme.onSurface,
+        containerColor = theme.card,
+        contentColor = theme.onCard,
         // The page draws the scrim itself, leaving the selected word out of it
         scrimColor = Color.Transparent,
         dragHandle = {

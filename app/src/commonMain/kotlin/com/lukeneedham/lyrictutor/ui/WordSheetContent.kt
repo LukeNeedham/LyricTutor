@@ -62,10 +62,10 @@ internal fun WordSheetContent(
             Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 AppText(text = word, size = 34.sp, lineHeight = 40.sp, weight = FontWeight.Bold)
                 FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                    if (shownLanguage != null) Chip(text = shownLanguage, container = theme.primaryContainer, content = theme.onPrimaryContainer)
+                    if (shownLanguage != null) Chip(text = shownLanguage, container = theme.accentSoft, content = theme.onAccentSoft)
                     val result = (wiktionary as? WiktionaryUiState.Found)?.result
                     for (partOfSpeech in result?.senses.orEmpty().map { it.partOfSpeech.lowercase() }.distinct()) {
-                        Chip(text = partOfSpeech, container = theme.surfaceVariant, content = theme.onSurfaceVariant)
+                        Chip(text = partOfSpeech, container = theme.field, content = theme.textSecondary)
                     }
                 }
             }
@@ -74,8 +74,8 @@ internal fun WordSheetContent(
                     icon = AppIcon.External,
                     contentDescription = stringResource(Res.string.word_open_wiktionary),
                     onClick = { onOpenUrl(wiktionaryUrl) },
-                    tint = theme.secondary,
-                    background = theme.secondaryContainer,
+                    tint = theme.accentSecondary,
+                    background = theme.accentSecondarySoft,
                     containerSize = 36.dp,
                     iconSize = 20.dp,
                 )
@@ -87,10 +87,10 @@ internal fun WordSheetContent(
             }
 
             WiktionaryUiState.Error ->
-                AppText(text = stringResource(Res.string.word_wiktionary_error), color = theme.error, size = 15.sp)
+                AppText(text = stringResource(Res.string.word_wiktionary_error), color = theme.failed, size = 15.sp)
 
             is WiktionaryUiState.NotFound ->
-                AppText(text = stringResource(Res.string.word_wiktionary_not_found), color = theme.onSurfaceVariant, size = 15.sp)
+                AppText(text = stringResource(Res.string.word_wiktionary_not_found), color = theme.textSecondary, size = 15.sp)
 
             is WiktionaryUiState.Found -> Found(wiktionary.result)
         }
@@ -116,7 +116,7 @@ private fun Found(result: WiktionaryResult) {
     val theme = AppTheme.current
     Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
         if (result.senses.isEmpty()) {
-            AppText(text = stringResource(Res.string.word_no_senses), color = theme.onSurfaceVariant, size = 15.sp)
+            AppText(text = stringResource(Res.string.word_no_senses), color = theme.textSecondary, size = 15.sp)
         }
         for (sense in result.senses) Sense(sense)
     }
@@ -130,7 +130,7 @@ private fun Sense(sense: WiktionarySense) {
         modifier = Modifier
             .fillMaxWidth()
             .clip(RoundedCornerShape(20.dp))
-            .background(theme.surfaceVariant)
+            .background(theme.field)
             .padding(16.dp),
         verticalArrangement = Arrangement.spacedBy(10.dp),
     ) {
@@ -140,22 +140,22 @@ private fun Sense(sense: WiktionarySense) {
                 modifier = Modifier
                     .fillMaxWidth()
                     .clip(RoundedCornerShape(14.dp))
-                    .background(theme.primaryContainer)
+                    .background(theme.accentSoft)
                     .padding(12.dp),
                 verticalArrangement = Arrangement.spacedBy(4.dp),
             ) {
-                AppText(text = formOf, color = theme.onPrimaryContainer, size = 16.sp, weight = FontWeight.SemiBold)
+                AppText(text = formOf, color = theme.onAccentSoft, size = 16.sp, weight = FontWeight.SemiBold)
                 for (detail in sense.formDetails) {
-                    AppText(text = detail, color = theme.onPrimaryContainer.copy(alpha = 0.85f), size = 14.sp)
+                    AppText(text = detail, color = theme.onAccentSoft.copy(alpha = 0.85f), size = 14.sp)
                 }
             }
         } else {
-            for (detail in sense.formDetails) AppText(text = detail, color = theme.onSurface, size = 15.sp)
+            for (detail in sense.formDetails) AppText(text = detail, color = theme.onCard, size = 15.sp)
         }
         if (sense.lemma != null && sense.glosses.isNotEmpty()) {
             AppText(
                 text = stringResource(Res.string.word_meanings_of, sense.lemma),
-                color = theme.onSurfaceVariant,
+                color = theme.textSecondary,
                 size = 13.sp,
                 weight = FontWeight.Medium,
             )
@@ -163,12 +163,12 @@ private fun Sense(sense: WiktionarySense) {
         for ((index, gloss) in sense.glosses.withIndex()) {
             Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                 Box(
-                    modifier = Modifier.size(24.dp).clip(CircleShape).background(theme.surface),
+                    modifier = Modifier.size(24.dp).clip(CircleShape).background(theme.card),
                     contentAlignment = Alignment.Center,
                 ) {
-                    AppText(text = (index + 1).toString(), color = theme.onSurfaceVariant, size = 12.sp, weight = FontWeight.Bold)
+                    AppText(text = (index + 1).toString(), color = theme.textSecondary, size = 12.sp, weight = FontWeight.Bold)
                 }
-                AppText(text = gloss, color = theme.onSurface, size = 16.sp, lineHeight = 24.sp, modifier = Modifier.weight(1f))
+                AppText(text = gloss, color = theme.onCard, size = 16.sp, lineHeight = 24.sp, modifier = Modifier.weight(1f))
             }
         }
     }

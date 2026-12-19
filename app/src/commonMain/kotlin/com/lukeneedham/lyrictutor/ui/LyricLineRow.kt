@@ -68,7 +68,7 @@ internal fun LyricLineRow(
                 ) {
                     AppText(
                         text = token,
-                        color = if (isSelected) theme.primary else theme.onBackground,
+                        color = if (isSelected) theme.accent else theme.textPrimary,
                         size = 22.sp,
                         lineHeight = 28.sp,
                         weight = FontWeight.SemiBold,
@@ -83,7 +83,7 @@ internal fun LyricLineRow(
         if (translation != null) {
             AppText(
                 text = translation,
-                color = theme.onSurfaceVariant,
+                color = theme.textSecondary,
                 size = 16.sp,
                 modifier = Modifier.padding(horizontal = 6.dp),
             )
@@ -101,7 +101,7 @@ internal fun LyricLineRow(
                     .height(14.dp)
                     .alpha(pulse)
                     .clip(RoundedCornerShape(7.dp))
-                    .background(theme.surfaceVariant),
+                    .background(theme.field),
             )
         }
     }

@@ -172,8 +172,8 @@ private fun Hero(
             icon = AppIcon.Arrow,
             contentDescription = stringResource(Res.string.home_open_song),
             onClick = onSubmit,
-            tint = theme.onPrimary,
-            background = theme.primary,
+            tint = theme.onAccent,
+            background = theme.accent,
         )
     }
     Column(
@@ -268,7 +268,7 @@ private fun RecentSongRow(track: TrackInfo, onClick: () -> Unit) {
             .padding(vertical = 6.dp)
             .fillMaxWidth()
             .clip(RoundedCornerShape(20.dp))
-            .background(theme.surface)
+            .background(theme.card)
             .clickable(role = Role.Button, onClick = onClick)
             .padding(12.dp),
         verticalAlignment = Alignment.CenterVertically,
@@ -290,13 +290,13 @@ private fun RecentSongRow(track: TrackInfo, onClick: () -> Unit) {
             )
             AppText(
                 text = track.artists.joinToString(", "),
-                color = theme.onSurfaceVariant,
+                color = theme.textSecondary,
                 size = 14.sp,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
             )
         }
-        AppIconImage(icon = AppIcon.Chevron, tint = theme.onSurfaceVariant, iconSize = 20.dp)
+        AppIconImage(icon = AppIcon.Chevron, tint = theme.textSecondary, iconSize = 20.dp)
     }
 }
 
@@ -310,7 +310,7 @@ private fun HowItWorks() {
             modifier = Modifier
                 .fillMaxWidth()
                 .clip(RoundedCornerShape(24.dp))
-                .background(theme.surface)
+                .background(theme.card)
                 .padding(20.dp),
             verticalArrangement = Arrangement.spacedBy(20.dp),
         ) {
@@ -326,14 +326,14 @@ private fun Step(number: Int, title: String, body: String) {
     val theme = AppTheme.current
     Row(horizontalArrangement = Arrangement.spacedBy(16.dp)) {
         Box(
-            modifier = Modifier.size(36.dp).clip(CircleShape).background(theme.primaryContainer),
+            modifier = Modifier.size(36.dp).clip(CircleShape).background(theme.accentSoft),
             contentAlignment = Alignment.Center,
         ) {
-            AppText(text = number.toString(), color = theme.onPrimaryContainer, size = 16.sp, weight = FontWeight.Bold)
+            AppText(text = number.toString(), color = theme.onAccentSoft, size = 16.sp, weight = FontWeight.Bold)
         }
         Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
             AppText(text = title, size = 16.sp, weight = FontWeight.SemiBold)
-            AppText(text = body, color = theme.onSurfaceVariant, size = 14.sp)
+            AppText(text = body, color = theme.textSecondary, size = 14.sp)
         }
     }
 }

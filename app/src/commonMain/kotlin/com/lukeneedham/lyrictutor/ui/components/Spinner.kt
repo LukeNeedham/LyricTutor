@@ -25,7 +25,7 @@ import com.lukeneedham.lyrictutor.ui.theme.AppTheme
 internal fun Spinner(
     modifier: Modifier = Modifier,
     diameter: Dp = 24.dp,
-    color: Color = AppTheme.current.primary,
+    color: Color = AppTheme.current.accent,
 ) {
     val transition = rememberInfiniteTransition(label = "spinner")
     val angle by transition.animateFloat(

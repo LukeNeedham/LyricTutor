@@ -23,7 +23,7 @@ internal enum class AppIcon { Back, Chevron, Sliders, Arrow, Play, Close, Eye, E
 internal fun AppIconImage(
     icon: AppIcon,
     modifier: Modifier = Modifier,
-    tint: Color = AppTheme.current.onBackground,
+    tint: Color = AppTheme.current.textPrimary,
     iconSize: Dp = 24.dp,
 ) {
     Canvas(modifier = modifier.size(iconSize)) {

@@ -27,7 +27,7 @@ internal fun AppIconButton(
     contentDescription: String,
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
-    tint: Color = AppTheme.current.onBackground,
+    tint: Color = AppTheme.current.textPrimary,
     background: Color = Color.Transparent,
     containerSize: Dp = 48.dp,
     iconSize: Dp = 24.dp,

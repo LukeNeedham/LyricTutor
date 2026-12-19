@@ -232,7 +232,7 @@ internal fun SongPageContent(
                                     horizontalArrangement = Arrangement.spacedBy(12.dp),
                                 ) {
                                     Spinner(diameter = 20.dp)
-                                    AppText(text = stringResource(Res.string.lyrics_loading), color = theme.onSurfaceVariant, size = 15.sp)
+                                    AppText(text = stringResource(Res.string.lyrics_loading), color = theme.textSecondary, size = 15.sp)
                                 }
                             }
 
@@ -312,13 +312,13 @@ private fun PastedNote() {
     val theme = AppTheme.current
     AppText(
         text = stringResource(Res.string.lyrics_pasted_note),
-        color = theme.onPrimaryContainer,
+        color = theme.onAccentSoft,
         size = 12.sp,
         weight = FontWeight.Medium,
         modifier = Modifier
             .padding(top = 24.dp, bottom = 4.dp)
             .clip(RoundedCornerShape(percent = 50))
-            .background(theme.primaryContainer)
+            .background(theme.accentSoft)
             .padding(horizontal = 10.dp, vertical = 4.dp),
     )
 }
@@ -340,7 +340,7 @@ private fun CenteredMessage(
         if (showSpinner) Spinner(diameter = 36.dp)
         AppText(
             text = text,
-            color = if (isError) theme.error else theme.onSurfaceVariant,
+            color = if (isError) theme.failed else theme.textSecondary,
             size = 16.sp,
             textAlign = TextAlign.Center,
         )
