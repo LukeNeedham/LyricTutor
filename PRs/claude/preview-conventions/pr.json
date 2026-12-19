@@ -1,0 +1,9 @@
+{
+  "type": "llm",
+  "session": "https://claude.ai/code/session_011Hqj24of7Nv1ZrmzeAA3bW",
+  "description": "The seven previews of `SongPageContent` are wrapped in `AppTheme` themselves, which the `conventions` job's `preview-app-theme` rule checks for. The wrapper used to sit inside the `PreviewContent` helper, where the rule does not see it; it moves to each preview and the helper no longer wraps.\n\nPreviews only: nothing changes in the app.",
+  "testing": [
+    "Nothing in the installed app changes, because only the previews in Android Studio are touched: check that the `conventions` job of this PR passes.",
+    "Open `SongPageContent.kt` in Android Studio and check that the previews `Preview`, `PreviewAnnotated`, `PreviewWordSelected`, `PreviewNotFound`, `PreviewPasting`, `PreviewLoading` and `PreviewError` render with the app's colours."
+  ]
+}

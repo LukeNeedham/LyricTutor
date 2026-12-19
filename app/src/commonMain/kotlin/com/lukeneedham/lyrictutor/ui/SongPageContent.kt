@@ -360,23 +360,21 @@ private val previewTrack = TrackInfo(
 
 @Composable
 private fun PreviewContent(state: SongUiState) {
-    AppTheme {
-        SongPageContent(
-            state = state,
-            onBack = {},
-            onRetry = {},
-            onRetryLyrics = {},
-            onOpenPaste = {},
-            onPasteChange = {},
-            onSavePaste = {},
-            onClosePaste = {},
-            onRetryAnnotations = {},
-            onTranslateAgain = {},
-            onOpenSettings = {},
-            onWordClick = {},
-            onWordDismiss = {},
-        )
-    }
+    SongPageContent(
+        state = state,
+        onBack = {},
+        onRetry = {},
+        onRetryLyrics = {},
+        onOpenPaste = {},
+        onPasteChange = {},
+        onSavePaste = {},
+        onClosePaste = {},
+        onRetryAnnotations = {},
+        onTranslateAgain = {},
+        onOpenSettings = {},
+        onWordClick = {},
+        onWordDismiss = {},
+    )
 }
 
 /** For Android Studio while building the page. */
@@ -387,7 +385,9 @@ private fun Preview() {
         lines = listOf(LyricLine("Uno dos tres cuatro"), LyricLine("Cinco seis siete ocho")),
         source = LyricsSourceKind.Lrclib,
     )
-    PreviewContent(SongUiState.Loaded(previewTrack, LyricsUiState.Found(lyrics), isArtResolved = true))
+    AppTheme {
+        PreviewContent(SongUiState.Loaded(previewTrack, LyricsUiState.Found(lyrics), isArtResolved = true))
+    }
 }
 
 @Preview
@@ -398,7 +398,9 @@ private fun PreviewAnnotated() {
         source = LyricsSourceKind.Lrclib,
     )
     val annotation = LineAnnotation(index = 0, translation = "One two three four", language = "Spanish")
-    PreviewContent(SongUiState.Loaded(previewTrack, LyricsUiState.Found(lyrics), annotations = mapOf(0 to annotation), isArtResolved = true))
+    AppTheme {
+        PreviewContent(SongUiState.Loaded(previewTrack, LyricsUiState.Found(lyrics), annotations = mapOf(0 to annotation), isArtResolved = true))
+    }
 }
 
 @Preview
@@ -415,38 +417,48 @@ private fun PreviewWordSelected() {
         url = "https://en.wiktionary.org/wiki/dos#Spanish",
         senses = listOf(WiktionarySense(partOfSpeech = "Numeral", glosses = listOf("two"))),
     )
-    PreviewContent(
-        SongUiState.Loaded(
-            track = previewTrack,
-            isArtResolved = true,
-            lyrics = LyricsUiState.Found(lyrics),
-            annotations = mapOf(0 to annotation),
-            selectedWord = SelectedWord(surface = "dos", language = "Spanish", lineIndex = 0, tokenIndex = 1),
-            wiktionary = WiktionaryUiState.Found(result),
-        ),
-    )
+    AppTheme {
+        PreviewContent(
+            SongUiState.Loaded(
+                track = previewTrack,
+                isArtResolved = true,
+                lyrics = LyricsUiState.Found(lyrics),
+                annotations = mapOf(0 to annotation),
+                selectedWord = SelectedWord(surface = "dos", language = "Spanish", lineIndex = 0, tokenIndex = 1),
+                wiktionary = WiktionaryUiState.Found(result),
+            ),
+        )
+    }
 }
 
 @Preview
 @Composable
 private fun PreviewNotFound() {
-    PreviewContent(SongUiState.Loaded(previewTrack, LyricsUiState.NotFound, isArtResolved = true))
+    AppTheme {
+        PreviewContent(SongUiState.Loaded(previewTrack, LyricsUiState.NotFound, isArtResolved = true))
+    }
 }
 
 @Preview
 @Composable
 private fun PreviewPasting() {
-    PreviewContent(SongUiState.Loaded(previewTrack, LyricsUiState.NotFound, pasteText = "", isArtResolved = true))
+    AppTheme {
+        PreviewContent(SongUiState.Loaded(previewTrack, LyricsUiState.NotFound, pasteText = "", isArtResolved = true))
+    }
 }
 
 @Preview
 @Composable
 private fun PreviewLoading() {
-    PreviewContent(SongUiState.Loading)
+    AppTheme {
+        PreviewContent(SongUiState.Loading)
+    }
 }
 
 @Preview
 @Composable
 private fun PreviewError() {
-    PreviewContent(SongUiState.Error(isNetwork = true))
+    AppTheme {
+        PreviewContent(SongUiState.Error(isNetwork = true))
+    }
 }
