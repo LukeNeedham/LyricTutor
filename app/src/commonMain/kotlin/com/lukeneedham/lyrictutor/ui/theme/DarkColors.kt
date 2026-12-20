@@ -29,12 +29,16 @@ internal val DarkColors = AppThemeValues.Colors(
             ),
         ),
     ),
-    border = Color(0xFF34313F),
-    borderStrong = Color(0xFF8E8E98),
+    border = AppThemeValues.Colors.Border(
+        subtle = Color(0xFF34313F),
+        strong = Color(0xFF8E8E98),
+    ),
     status = AppThemeValues.Colors.Status(
         failed = Color(0xFFF2B8B5),
         warning = Color(0xFFE6C34A),
     ),
-    gradientStart = Color(0xFF4B33C9),
-    gradientEnd = Color(0xFFA02E8A),
+    gradient = AppThemeValues.Colors.Gradient(
+        start = Color(0xFF4B33C9),
+        end = Color(0xFFA02E8A),
+    ),
 )

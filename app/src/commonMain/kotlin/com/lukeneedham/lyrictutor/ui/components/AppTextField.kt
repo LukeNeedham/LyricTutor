@@ -47,7 +47,7 @@ internal fun AppTextField(
     val borderColor = when {
         isError -> theme.colors.status.failed
         isFocused -> theme.colors.accent.background
-        else -> theme.colors.border
+        else -> theme.colors.border.subtle
     }
     val textStyle = TextStyle(color = theme.colors.card.text, fontFamily = theme.typefaces.body, fontSize = 16.sp, lineHeight = 24.sp)
     val shape = RoundedCornerShape(16.dp)

@@ -72,7 +72,7 @@ internal fun WordSheet(
                     },
                 contentAlignment = Alignment.Center,
             ) {
-                Box(modifier = Modifier.width(40.dp).height(4.dp).clip(RoundedCornerShape(2.dp)).background(theme.colors.border))
+                Box(modifier = Modifier.width(40.dp).height(4.dp).clip(RoundedCornerShape(2.dp)).background(theme.colors.border.subtle))
             }
         },
     ) {

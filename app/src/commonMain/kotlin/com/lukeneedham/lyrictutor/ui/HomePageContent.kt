@@ -180,7 +180,7 @@ private fun Hero(
         modifier = Modifier
             .fillMaxWidth()
             .clip(RoundedCornerShape(28.dp))
-            .background(Brush.linearGradient(listOf(theme.colors.gradientStart, theme.colors.gradientEnd)))
+            .background(Brush.linearGradient(listOf(theme.colors.gradient.start, theme.colors.gradient.end)))
             .padding(20.dp),
         verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {

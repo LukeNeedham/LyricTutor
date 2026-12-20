@@ -26,14 +26,24 @@ data class AppThemeValues(
         /** Fields, chips and quiet buttons, one step above [card]. */
         val field: Color,
         val accent: Accent,
-        /** Hairlines and the borders of fields. */
-        val border: Color,
-        val borderStrong: Color,
+        val border: Border,
         val status: Status,
-        /** The two ends of the gradient behind the logo and the first card of the home page. */
-        val gradientStart: Color,
-        val gradientEnd: Color,
+        val gradient: Gradient,
     ) {
+        @Immutable
+        data class Border(
+            /** Hairlines and the borders of fields. */
+            val subtle: Color,
+            val strong: Color,
+        )
+
+        @Immutable
+        data class Gradient(
+            /** The two ends of the gradient behind the logo and the first card of the home page. */
+            val start: Color,
+            val end: Color,
+        )
+
         @Immutable
         data class Text(
             val primary: Color,
