@@ -18,14 +18,22 @@ internal fun AppThemeValues.withArtColors(art: ArtColors): AppThemeValues {
     val accentSoft = lerp(background, art.primary, containerStrength)
     val accentSecondarySoft = lerp(background, art.secondary, containerStrength)
     return copy(colors = colors.copy(
-        accent = accent,
-        onAccent = accent.readableOn(),
-        accentSoft = accentSoft,
-        onAccentSoft = art.primary.ensureContrast(against = accentSoft, minRatio = 4.5),
-        accentSecondary = accentSecondary,
-        onAccentSecondary = accentSecondary.readableOn(),
-        accentSecondarySoft = accentSecondarySoft,
-        onAccentSecondarySoft = art.secondary.ensureContrast(against = accentSecondarySoft, minRatio = 4.5),
+        accent = AppThemeValues.Colors.Accent(
+            background = accent,
+            text = accent.readableOn(),
+            soft = AppThemeValues.Colors.Accent.Soft(
+                background = accentSoft,
+                text = art.primary.ensureContrast(against = accentSoft, minRatio = 4.5),
+            ),
+            secondary = AppThemeValues.Colors.Accent.Secondary(
+                background = accentSecondary,
+                text = accentSecondary.readableOn(),
+                soft = AppThemeValues.Colors.Accent.Secondary.Soft(
+                    background = accentSecondarySoft,
+                    text = art.secondary.ensureContrast(against = accentSecondarySoft, minRatio = 4.5),
+                ),
+            ),
+        ),
         gradientStart = art.primary,
         gradientEnd = art.secondary,
     ))

@@ -63,7 +63,7 @@ internal fun PlayControl(
     )
     Column(modifier = modifier, horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(8.dp)) {
         Row(
-            modifier = Modifier.height(48.dp).clip(RoundedCornerShape(percent = 50)).background(theme.colors.accent),
+            modifier = Modifier.height(48.dp).clip(RoundedCornerShape(percent = 50)).background(theme.colors.accent.background),
             verticalAlignment = Alignment.CenterVertically,
         ) {
             Box(
@@ -74,9 +74,9 @@ internal fun PlayControl(
                     .clickable(role = Role.Button, onClick = onPlay),
                 contentAlignment = Alignment.Center,
             ) {
-                AppIconImage(icon = AppIcon.Play, tint = theme.colors.onAccent, iconSize = 26.dp)
+                AppIconImage(icon = AppIcon.Play, tint = theme.colors.accent.text, iconSize = 26.dp)
             }
-            Box(modifier = Modifier.width(1.dp).height(24.dp).background(theme.colors.onAccent.copy(alpha = 0.35f)))
+            Box(modifier = Modifier.width(1.dp).height(24.dp).background(theme.colors.accent.text.copy(alpha = 0.35f)))
             Row(
                 modifier = Modifier
                     .fillMaxHeight()
@@ -85,17 +85,17 @@ internal fun PlayControl(
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.spacedBy(4.dp),
             ) {
-                AppText(text = label(selected), color = theme.colors.onAccent, size = 15.sp, weight = FontWeight.Medium)
+                AppText(text = label(selected), color = theme.colors.accent.text, size = 15.sp, weight = FontWeight.Medium)
                 AppIconImage(
                     icon = AppIcon.Chevron,
-                    tint = theme.colors.onAccent,
+                    tint = theme.colors.accent.text,
                     iconSize = 18.dp,
                     modifier = Modifier.rotate(if (expanded) -90f else 90f),
                 )
             }
         }
         if (expanded) {
-            Column(modifier = Modifier.width(180.dp).clip(RoundedCornerShape(16.dp)).background(theme.colors.card)) {
+            Column(modifier = Modifier.width(180.dp).clip(RoundedCornerShape(16.dp)).background(theme.colors.card.background)) {
                 for (provider in PlayProvider.entries) {
                     Row(
                         modifier = Modifier
@@ -110,11 +110,11 @@ internal fun PlayControl(
                     ) {
                         AppText(
                             text = label(provider),
-                            color = if (provider == selected) theme.colors.accent else theme.colors.onCard,
+                            color = if (provider == selected) theme.colors.accent.background else theme.colors.card.text,
                             weight = if (provider == selected) FontWeight.Bold else FontWeight.Normal,
                         )
                         Spacer(modifier = Modifier.weight(1f))
-                        if (provider == selected) AppIconImage(icon = AppIcon.Check, tint = theme.colors.accent, iconSize = 20.dp)
+                        if (provider == selected) AppIconImage(icon = AppIcon.Check, tint = theme.colors.accent.background, iconSize = 20.dp)
                     }
                 }
             }

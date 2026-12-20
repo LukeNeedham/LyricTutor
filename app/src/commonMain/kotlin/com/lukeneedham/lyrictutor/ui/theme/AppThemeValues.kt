@@ -21,34 +21,69 @@ data class AppThemeValues(
     data class Colors(
         /** The page. */
         val background: Color,
-        val textPrimary: Color,
-        /** Cards and sheets, one step above the page. */
-        val card: Color,
-        val onCard: Color,
+        val text: Text,
+        val card: Card,
         /** Fields, chips and quiet buttons, one step above [card]. */
         val field: Color,
-        /** Secondary text. */
-        val textSecondary: Color,
-        val accent: Color,
-        val onAccent: Color,
-        /** A soft tint of [accent]: the selected word, the form of a word. */
-        val accentSoft: Color,
-        val onAccentSoft: Color,
-        /** The second colour of a song's page (from its album art); the app's own accent elsewhere. */
-        val accentSecondary: Color,
-        val onAccentSecondary: Color,
-        /** A soft tint of [accentSecondary]: the selected word. */
-        val accentSecondarySoft: Color,
-        val onAccentSecondarySoft: Color,
+        val accent: Accent,
         /** Hairlines and the borders of fields. */
         val border: Color,
         val borderStrong: Color,
-        val failed: Color,
-        val warning: Color,
+        val status: Status,
         /** The two ends of the gradient behind the logo and the first card of the home page. */
         val gradientStart: Color,
         val gradientEnd: Color,
-    )
+    ) {
+        @Immutable
+        data class Text(
+            val primary: Color,
+            /** Secondary text. */
+            val secondary: Color,
+        )
+
+        @Immutable
+        data class Card(
+            /** Cards and sheets, one step above the page. */
+            val background: Color,
+            val text: Color,
+        )
+
+        @Immutable
+        data class Accent(
+            val background: Color,
+            val text: Color,
+            val soft: Soft,
+            val secondary: Secondary,
+        ) {
+            @Immutable
+            data class Soft(
+                /** A soft tint of [accent]: the selected word, the form of a word. */
+                val background: Color,
+                val text: Color,
+            )
+
+            @Immutable
+            data class Secondary(
+                /** The second colour of a song's page (from its album art); the app's own accent elsewhere. */
+                val background: Color,
+                val text: Color,
+                val soft: Soft,
+            ) {
+                @Immutable
+                data class Soft(
+                    /** A soft tint of [accentSecondary]: the selected word. */
+                    val background: Color,
+                    val text: Color,
+                )
+            }
+        }
+
+        @Immutable
+        data class Status(
+            val failed: Color,
+            val warning: Color,
+        )
+    }
 
     /** Every typeface the app uses, read as `AppTheme.current.typefaces`. A typeface is named for what it is used for, without `font` or `family`. */
     @Immutable

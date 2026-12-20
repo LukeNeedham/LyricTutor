@@ -18,7 +18,7 @@ import com.lukeneedham.lyrictutor.ui.theme.AppTheme
 internal fun AppText(
     text: String,
     modifier: Modifier = Modifier,
-    color: Color = AppTheme.current.colors.textPrimary,
+    color: Color = AppTheme.current.colors.text.primary,
     size: TextUnit = 16.sp,
     lineHeight: TextUnit = size * 1.45f,
     weight: FontWeight? = null,
