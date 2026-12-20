@@ -62,7 +62,7 @@ internal fun AnnotationNotice(
         modifier = modifier
             .fillMaxWidth()
             .clip(RoundedCornerShape(20.dp))
-            .background(if (isLoading) theme.surface else theme.error.copy(alpha = 0.12f))
+            .background(if (isLoading) theme.colors.card.background else theme.colors.status.failed.copy(alpha = 0.12f))
             .padding(16.dp),
         verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
@@ -70,7 +70,7 @@ internal fun AnnotationNotice(
             if (isLoading) Spinner(diameter = 20.dp)
             AppText(
                 text = message,
-                color = if (isLoading) theme.onSurface else theme.error,
+                color = if (isLoading) theme.colors.card.text else theme.colors.status.failed,
                 size = 15.sp,
                 weight = FontWeight.Medium,
                 modifier = Modifier.weight(1f),
@@ -81,16 +81,16 @@ internal fun AnnotationNotice(
                 targetValue = if (totalLines > 0) (doneLines.toFloat() / totalLines).coerceIn(0f, 1f) else 0f,
                 label = "progress",
             )
-            Box(modifier = Modifier.fillMaxWidth().height(6.dp).clip(RoundedCornerShape(3.dp)).background(theme.surfaceVariant)) {
+            Box(modifier = Modifier.fillMaxWidth().height(6.dp).clip(RoundedCornerShape(3.dp)).background(theme.colors.field)) {
                 Box(
                     modifier = Modifier
                         .fillMaxWidth(fraction)
                         .fillMaxHeight()
-                        .background(Brush.horizontalGradient(listOf(theme.primary, theme.secondary))),
+                        .background(Brush.horizontalGradient(listOf(theme.colors.accent.background, theme.colors.accent.secondary.background))),
                 )
             }
         }
-        if (detail != null) AppText(text = detail, color = theme.onSurfaceVariant, size = 13.sp)
+        if (detail != null) AppText(text = detail, color = theme.colors.text.secondary, size = 13.sp)
         when (status) {
             AnnotationStatus.MissingKey, AnnotationStatus.InvalidKey, AnnotationStatus.DailyLimit ->
                 AppButton(text = stringResource(Res.string.annotation_open_settings), onClick = onOpenSettings)

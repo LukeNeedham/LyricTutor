@@ -95,7 +95,7 @@ internal fun HomePageContent(
     onPaste: (clipboardText: String) -> Unit = {},
 ) {
     val theme = AppTheme.current
-    Column(modifier = Modifier.fillMaxSize().background(theme.background).sideInsetsPadding()) {
+    Column(modifier = Modifier.fillMaxSize().background(theme.colors.background).sideInsetsPadding()) {
         AppToolbar(title = stringResource(Res.string.home_title), actions = { SettingsAction(onClick = onOpenSettings) })
         LazyColumn(
             modifier = Modifier.weight(1f).fillMaxWidth(),
@@ -172,15 +172,15 @@ private fun Hero(
             icon = AppIcon.Arrow,
             contentDescription = stringResource(Res.string.home_open_song),
             onClick = onSubmit,
-            tint = theme.onPrimary,
-            background = theme.primary,
+            tint = theme.colors.accent.text,
+            background = theme.colors.accent.background,
         )
     }
     Column(
         modifier = Modifier
             .fillMaxWidth()
             .clip(RoundedCornerShape(28.dp))
-            .background(Brush.linearGradient(listOf(theme.gradientStart, theme.gradientEnd)))
+            .background(Brush.linearGradient(listOf(theme.colors.gradient.start, theme.colors.gradient.end)))
             .padding(20.dp),
         verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
@@ -268,7 +268,7 @@ private fun RecentSongRow(track: TrackInfo, onClick: () -> Unit) {
             .padding(vertical = 6.dp)
             .fillMaxWidth()
             .clip(RoundedCornerShape(20.dp))
-            .background(theme.surface)
+            .background(theme.colors.card.background)
             .clickable(role = Role.Button, onClick = onClick)
             .padding(12.dp),
         verticalAlignment = Alignment.CenterVertically,
@@ -290,13 +290,13 @@ private fun RecentSongRow(track: TrackInfo, onClick: () -> Unit) {
             )
             AppText(
                 text = track.artists.joinToString(", "),
-                color = theme.onSurfaceVariant,
+                color = theme.colors.text.secondary,
                 size = 14.sp,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
             )
         }
-        AppIconImage(icon = AppIcon.Chevron, tint = theme.onSurfaceVariant, iconSize = 20.dp)
+        AppIconImage(icon = AppIcon.Chevron, tint = theme.colors.text.secondary, iconSize = 20.dp)
     }
 }
 
@@ -310,7 +310,7 @@ private fun HowItWorks() {
             modifier = Modifier
                 .fillMaxWidth()
                 .clip(RoundedCornerShape(24.dp))
-                .background(theme.surface)
+                .background(theme.colors.card.background)
                 .padding(20.dp),
             verticalArrangement = Arrangement.spacedBy(20.dp),
         ) {
@@ -326,14 +326,14 @@ private fun Step(number: Int, title: String, body: String) {
     val theme = AppTheme.current
     Row(horizontalArrangement = Arrangement.spacedBy(16.dp)) {
         Box(
-            modifier = Modifier.size(36.dp).clip(CircleShape).background(theme.primaryContainer),
+            modifier = Modifier.size(36.dp).clip(CircleShape).background(theme.colors.accent.soft.background),
             contentAlignment = Alignment.Center,
         ) {
-            AppText(text = number.toString(), color = theme.onPrimaryContainer, size = 16.sp, weight = FontWeight.Bold)
+            AppText(text = number.toString(), color = theme.colors.accent.soft.text, size = 16.sp, weight = FontWeight.Bold)
         }
         Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
             AppText(text = title, size = 16.sp, weight = FontWeight.SemiBold)
-            AppText(text = body, color = theme.onSurfaceVariant, size = 14.sp)
+            AppText(text = body, color = theme.colors.text.secondary, size = 14.sp)
         }
     }
 }

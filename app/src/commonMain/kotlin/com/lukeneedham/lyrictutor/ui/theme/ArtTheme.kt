@@ -10,24 +10,35 @@ import com.lukeneedham.lyrictutor.data.art.ArtColors
  * colour, so each is first pulled toward white or black until it can be seen against the page, and the text on it is chosen for it.
  */
 internal fun AppThemeValues.withArtColors(art: ArtColors): AppThemeValues {
+    val background = colors.background
     val isDark = background.luminance() < 0.5f
     val containerStrength = if (isDark) 0.35f else 0.2f
-    val primary = art.primary.ensureContrast(against = background, minRatio = 3.0)
-    val secondary = art.secondary.ensureContrast(against = background, minRatio = 3.0)
-    val primaryContainer = lerp(background, art.primary, containerStrength)
-    val secondaryContainer = lerp(background, art.secondary, containerStrength)
-    return copy(
-        primary = primary,
-        onPrimary = primary.readableOn(),
-        primaryContainer = primaryContainer,
-        onPrimaryContainer = art.primary.ensureContrast(against = primaryContainer, minRatio = 4.5),
-        secondary = secondary,
-        onSecondary = secondary.readableOn(),
-        secondaryContainer = secondaryContainer,
-        onSecondaryContainer = art.secondary.ensureContrast(against = secondaryContainer, minRatio = 4.5),
-        gradientStart = art.primary,
-        gradientEnd = art.secondary,
-    )
+    val accent = art.primary.ensureContrast(against = background, minRatio = 3.0)
+    val accentSecondary = art.secondary.ensureContrast(against = background, minRatio = 3.0)
+    val accentSoft = lerp(background, art.primary, containerStrength)
+    val accentSecondarySoft = lerp(background, art.secondary, containerStrength)
+    return copy(colors = colors.copy(
+        accent = AppThemeValues.Colors.Accent(
+            background = accent,
+            text = accent.readableOn(),
+            soft = AppThemeValues.Colors.Accent.Soft(
+                background = accentSoft,
+                text = art.primary.ensureContrast(against = accentSoft, minRatio = 4.5),
+            ),
+            secondary = AppThemeValues.Colors.Accent.Secondary(
+                background = accentSecondary,
+                text = accentSecondary.readableOn(),
+                soft = AppThemeValues.Colors.Accent.Secondary.Soft(
+                    background = accentSecondarySoft,
+                    text = art.secondary.ensureContrast(against = accentSecondarySoft, minRatio = 4.5),
+                ),
+            ),
+        ),
+        gradient = AppThemeValues.Colors.Gradient(
+            start = art.primary,
+            end = art.secondary,
+        ),
+    ))
 }
 
 /** Black or white, whichever reads better on this colour. */
