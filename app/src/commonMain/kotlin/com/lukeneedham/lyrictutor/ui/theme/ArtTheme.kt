@@ -34,8 +34,10 @@ internal fun AppThemeValues.withArtColors(art: ArtColors): AppThemeValues {
                 ),
             ),
         ),
-        gradientStart = art.primary,
-        gradientEnd = art.secondary,
+        gradient = AppThemeValues.Colors.Gradient(
+            start = art.primary,
+            end = art.secondary,
+        ),
     ))
 }
 
