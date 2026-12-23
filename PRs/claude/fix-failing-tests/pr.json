@@ -1,0 +1,9 @@
+{
+  "type": "llm",
+  "session": "https://claude.ai/code/session_011Hqj241zUgyjweL5WnH9Zo",
+  "description": "One of the 113 unit tests of LyricTutor failed when they were run for the first time in CI terms (`./gradlew testDebugUnitTest --rerun`): `WiktionaryProtocolTest.anEntryWithNothingInItIsReadWithoutCrashing`. All 113 pass now. No test was skipped, disabled or deleted.\n\n**A bug in the app**: `WiktionaryProtocol.entriesFor` falls back to the page's only language when the language that was asked for is not on the page. An entry that names no language counted as that only language, so a request for Dutch got back an unlabelled entry that nothing says is Dutch. It now falls back only to a language that is named.\n\nThis PR does not have to carry the `test` job: it comes with the sync of `ci-workflows`, which is already in the app.",
+  "testing": [
+    "Look up a word whose Wiktionary page has entries for one language only (for example a Spanish word, with the language set to Dutch): the sheet shows the entries of that language, as before.",
+    "Look up a word with Dutch entries and the language set to Dutch: the Dutch senses are shown."
+  ]
+}
