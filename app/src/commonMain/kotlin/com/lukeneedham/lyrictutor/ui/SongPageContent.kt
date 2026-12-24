@@ -83,7 +83,7 @@ import com.lukeneedham.lyrictutor.ui.theme.AppTheme
 import com.lukeneedham.lyrictutor.ui.theme.LocalAppTheme
 import com.lukeneedham.lyrictutor.ui.theme.withArtColors
 import org.jetbrains.compose.resources.stringResource
-import org.jetbrains.compose.ui.tooling.preview.Preview
+import androidx.compose.ui.tooling.preview.Preview
 
 /** How far the list is scrolled when the cover and the title of the song are out of sight: the height of the header down to its title. */
 private const val HEADER_SCROLLED_AWAY_DP = 300

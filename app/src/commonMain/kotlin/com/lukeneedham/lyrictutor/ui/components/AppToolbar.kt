@@ -20,7 +20,7 @@ import com.lukeneedham.lyrictutor.generated.resources.action_back
 import com.lukeneedham.lyrictutor.generated.resources.action_open_settings
 import com.lukeneedham.lyrictutor.ui.theme.AppTheme
 import org.jetbrains.compose.resources.stringResource
-import org.jetbrains.compose.ui.tooling.preview.Preview
+import androidx.compose.ui.tooling.preview.Preview
 
 /**
  * The toolbar of every page, so that nothing in it moves from page to page: always 64dp high under the status bar, the back button first
