@@ -43,7 +43,8 @@ object WiktionaryProtocol {
             entries.filter { it.language.equals(language.trim(), ignoreCase = true) }.takeIf { it.isNotEmpty() }?.let { return it }
         }
         val languages = entries.map { it.language }.distinct()
-        return if (languages.size == 1) entries else emptyList()
+        // An entry that names no language is not "the page's only language": nothing says it is the one asked for
+        return if (languages.size == 1 && languages.single() != null) entries else emptyList()
     }
 
     /** The word without the punctuation around it, in lower case: how the sheet of a word names it. */
