@@ -15,7 +15,7 @@ import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import coil3.compose.AsyncImage
-import org.jetbrains.compose.ui.tooling.preview.Preview
+import androidx.compose.ui.tooling.preview.Preview
 import com.lukeneedham.lyrictutor.ui.theme.AppTheme
 
 /** The colour a song gets when it has no cover yet (and behind the cover while it loads): always the same for the same song. */

@@ -40,7 +40,7 @@ import com.lukeneedham.lyrictutor.ui.components.AppIconImage
 import com.lukeneedham.lyrictutor.ui.components.AppText
 import com.lukeneedham.lyrictutor.ui.theme.AppTheme
 import org.jetbrains.compose.resources.stringResource
-import org.jetbrains.compose.ui.tooling.preview.Preview
+import androidx.compose.ui.tooling.preview.Preview
 
 /**
  * One pill: a play icon that plays the song on the chosen service, joined to the name of that service with a chevron, which opens the list of

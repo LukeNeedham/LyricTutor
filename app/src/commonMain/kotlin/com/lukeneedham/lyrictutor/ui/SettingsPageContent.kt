@@ -66,7 +66,7 @@ import com.lukeneedham.lyrictutor.ui.components.AppTextField
 import com.lukeneedham.lyrictutor.ui.components.Spinner
 import com.lukeneedham.lyrictutor.ui.theme.AppTheme
 import org.jetbrains.compose.resources.stringResource
-import org.jetbrains.compose.ui.tooling.preview.Preview
+import androidx.compose.ui.tooling.preview.Preview
 
 /** All of the page's UI. `internal`: the screenshots of the app use it too. */
 @Composable

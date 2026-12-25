@@ -34,7 +34,7 @@ import com.lukeneedham.lyrictutor.ui.components.AppText
 import com.lukeneedham.lyrictutor.ui.components.Spinner
 import com.lukeneedham.lyrictutor.ui.theme.AppTheme
 import org.jetbrains.compose.resources.stringResource
-import org.jetbrains.compose.ui.tooling.preview.Preview
+import androidx.compose.ui.tooling.preview.Preview
 
 /** How the translating is going: a progress bar while it runs, and what went wrong, with the way to fix it, when it did not. Nothing for [AnnotationStatus.Idle]. */
 @Composable

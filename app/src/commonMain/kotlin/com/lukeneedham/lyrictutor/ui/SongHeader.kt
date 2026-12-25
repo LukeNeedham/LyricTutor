@@ -33,7 +33,7 @@ import com.lukeneedham.lyrictutor.ui.components.CoverArt
 import com.lukeneedham.lyrictutor.ui.components.LanguageTag
 import com.lukeneedham.lyrictutor.ui.theme.AppTheme
 import org.jetbrains.compose.resources.stringResource
-import org.jetbrains.compose.ui.tooling.preview.Preview
+import androidx.compose.ui.tooling.preview.Preview
 
 /** The cover, the title and artists of the song, and what can be done with it. [canTranslateAgain]: there are translations to throw away. */
 @OptIn(ExperimentalLayoutApi::class)

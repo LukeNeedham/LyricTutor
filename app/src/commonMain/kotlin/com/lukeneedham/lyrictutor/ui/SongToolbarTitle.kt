@@ -22,7 +22,7 @@ import com.lukeneedham.lyrictutor.ui.components.AppText
 import com.lukeneedham.lyrictutor.ui.components.CoverArt
 import com.lukeneedham.lyrictutor.ui.theme.AppTheme
 import org.jetbrains.compose.resources.stringResource
-import org.jetbrains.compose.ui.tooling.preview.Preview
+import androidx.compose.ui.tooling.preview.Preview
 
 /** The cover and the title of the song, small, for the middle of the toolbar once the page is scrolled past them. Tapping it is [onClick]. */
 @Composable
